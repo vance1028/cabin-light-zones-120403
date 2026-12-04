@@ -1,0 +1,210 @@
+{
+  "fixtures": [
+    {
+      "id": "W1",
+      "mode": "group",
+      "sources": [
+        "p1",
+        "p2"
+      ],
+      "levels": [
+        0.25,
+        0.5,
+        0.9
+      ],
+      "clearToDark": 42,
+      "darkToClear": 65
+    },
+    {
+      "id": "W2",
+      "mode": "pane",
+      "sources": [
+        "p3"
+      ],
+      "levels": [
+        0.18,
+        0.46,
+        0.85
+      ],
+      "clearToDark": 32,
+      "darkToClear": 47
+    },
+    {
+      "id": "Lamp",
+      "mode": "direct",
+      "sources": [
+        "lampA",
+        "lampB",
+        "lampC"
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "id": "s1page",
+      "errLux": 12,
+      "influence": {
+        "p1": 190,
+        "p2": 40,
+        "p3": 35,
+        "lampA": 180,
+        "lampB": 52,
+        "lampC": 174
+      }
+    },
+    {
+      "id": "s2screen",
+      "errLux": 9,
+      "influence": {
+        "p1": 55,
+        "p2": 152,
+        "p3": 31,
+        "lampA": 94,
+        "lampB": 23,
+        "lampC": 7
+      }
+    },
+    {
+      "id": "s2window",
+      "errLux": 15,
+      "influence": {
+        "p1": 5,
+        "p2": 210,
+        "p3": 22,
+        "lampA": 0,
+        "lampB": 0,
+        "lampC": 0
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "K7",
+      "at": 20,
+      "observer": "s1page",
+      "lux": [
+        244,
+        336
+      ],
+      "guardUntil": 142
+    },
+    {
+      "id": "K8",
+      "at": 57,
+      "observer": "s2screen",
+      "lux": [
+        0,
+        118
+      ],
+      "guardUntil": 191
+    },
+    {
+      "id": "K9",
+      "at": 60,
+      "observer": "s2window",
+      "lux": [
+        65,
+        210
+      ],
+      "guardUntil": 180
+    }
+  ],
+  "daylight": [
+    {
+      "at": 0,
+      "multiplier": 0.82
+    },
+    {
+      "at": 63,
+      "multiplier": 1.4
+    },
+    {
+      "at": 103,
+      "multiplier": 0.68
+    }
+  ],
+  "settle": [
+    {
+      "device": "W1",
+      "boot": "a3",
+      "seq": 19,
+      "at": 66,
+      "target": 0.5,
+      "stage": "received"
+    },
+    {
+      "device": "W1",
+      "boot": "a3",
+      "seq": 20,
+      "at": 79,
+      "actual": [
+        0.55,
+        0.76
+      ],
+      "stage": "transition"
+    },
+    {
+      "device": "W1",
+      "boot": "a4",
+      "seq": 1,
+      "at": 88,
+      "stage": "hello"
+    },
+    {
+      "device": "W1",
+      "boot": "a3",
+      "seq": 21,
+      "at": 89,
+      "target": 0.5,
+      "stage": "stable"
+    }
+  ],
+  "samples": [
+    {
+      "id": "s2screen",
+      "at": 54,
+      "lux": 191
+    },
+    {
+      "id": "s1page",
+      "at": 82,
+      "lux": 265
+    },
+    {
+      "id": "s2screen",
+      "at": 83,
+      "lux": 101
+    },
+    {
+      "id": "s2window",
+      "at": 84,
+      "lux": 132
+    }
+  ],
+  "sourceWindows": [
+    {
+      "source": "lampC",
+      "from": 63,
+      "to": 156,
+      "capacity": 1
+    },
+    {
+      "source": "lampB",
+      "from": 61,
+      "to": 250,
+      "capacity": 1
+    }
+  ],
+  "obstructions": [
+    {
+      "id": "s2screen",
+      "at": 77,
+      "covered": true
+    },
+    {
+      "id": "s2screen",
+      "at": 102,
+      "covered": false
+    }
+  ]
+}
