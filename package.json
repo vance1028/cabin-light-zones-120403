@@ -1,14 +1,17 @@
 {
   "name": "cabin-light-zones",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.14.0 <23"
   },
   "scripts": {
-    "build": "node --check scripts/catalog.mjs",
+    "build": "node --check scripts/catalog.mjs && node --check src/cli.mjs && node --check src/server.mjs && node --check public/app.js",
     "inspect": "node scripts/catalog.mjs",
+    "scenario": "node src/cli.mjs scenario",
+    "replay": "node src/cli.mjs replay",
+    "serve": "node src/cli.mjs serve",
     "test": "node --test"
   }
 }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>客舱光照台架</title>
+<style>
+  :root { --bg:#10141b; --card:#181f2a; --line:#2a3444; --fg:#e6ebf2; --dim:#93a0b2;
+          --ok:#3fb67a; --wait:#d8a23a; --bad:#d9635c; --block:#7c8aa0; --accent:#5b9dff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+         background:var(--bg); color:var(--fg); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:17px; margin:0; }
+  .muted { color:var(--dim); font-size:12px; }
+  button, input { font:inherit; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button.secondary { background:#2c3a4f; }
+  input { background:#0e131b; border:1px solid var(--line); color:var(--fg); border-radius:6px; padding:6px 8px; width:84px; }
+  main { padding:18px 20px; display:grid; gap:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card h2 { font-size:14px; margin:0 0 10px; color:var(--dim); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:500; }
+  .pill { display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; }
+  .confirmed { background:rgba(63,182,122,.18); color:var(--ok); }
+  .waiting { background:rgba(216,162,58,.18); color:var(--wait); }
+  .violated { background:rgba(217,99,92,.18); color:var(--bad); }
+  .blocked, .idle, .no-evidence { background:rgba(124,138,160,.2); color:var(--block); }
+  code { background:#0e131b; padding:1px 5px; border-radius:4px; color:#b9c7da; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .log { max-height:220px; overflow:auto; font-family:ui-monospace,monospace; font-size:12px; }
+  .log div { padding:2px 0; border-bottom:1px solid #202836; }
+  .bar { height:8px; border-radius:4px; background:#0e131b; overflow:hidden; margin-top:4px; }
+  .bar i { display:block; height:100%; background:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>客舱光照台架 <span class="muted">合成设备 · 虚拟秒 · 不连接真实航空系统</span></h1>
+  <div class="row">
+    <span>虚拟时间 <strong id="clock">–</strong> s</span>
+    <button id="tick">推进 1 秒</button>
+    <button class="secondary" id="tick10">推进 10 秒</button>
+    <input id="until" type="number" placeholder="直到 t" />
+    <button class="secondary" id="run">运行到</button>
+  </div>
+</header>
+<main>
+  <section class="grid" id="seats"></section>
+  <section class="grid">
+    <div class="card"><h2>窗片驱动（回报档位 ≠ 物理透光）</h2><div id="drivers"></div></div>
+    <div class="card"><h2>阅读灯与外部光</h2><div id="lamps"></div></div>
+  </section>
+  <section class="grid">
+    <div class="card"><h2>值班员操作</h2><div id="controls" class="row"></div></div>
+    <div class="card"><h2>重新安排光源的时机</h2><div id="reschedule"></div></div>
+  </section>
+  <section class="grid">
+    <div class="card"><h2>已确认承诺台账（按当时光源与实测解释）</h2><div class="log" id="ledger"></div></div>
+    <div class="card"><h2>驱动帧 / 事件流</h2><div class="log" id="frames"></div></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
